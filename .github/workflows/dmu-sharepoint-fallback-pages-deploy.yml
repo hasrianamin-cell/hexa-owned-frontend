@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/dmu-sharepoint-fallback-pages-deploy.yml'
       - 'teams/dmu/index.html'
+      - 'teams/service-dev/**'
 
 permissions:
   contents: read
@@ -62,6 +63,11 @@ jobs:
           cp index.html script.js styles.css gate.css brands.css _site/
           cp teams/dmu/index.html _site/teams/dmu/index.html
           cp assets/* _site/assets/
+          if [ -f teams/service-dev/index.html ]; then
+            mkdir -p _site/teams/service-dev/vendor
+            cp teams/service-dev/index.html teams/service-dev/style.css teams/service-dev/checklist.mjs teams/service-dev/graph.mjs teams/service-dev/ui.mjs teams/service-dev/entry.mjs _site/teams/service-dev/
+            cp teams/service-dev/vendor/LICENSE teams/service-dev/vendor/msal-browser.min.js _site/teams/service-dev/vendor/
+          fi
 
       - name: Configure GitHub Pages
         id: pages
